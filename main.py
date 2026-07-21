@@ -1,10 +1,17 @@
 from fastapi import FastAPI
 
-# This creates your server application
 app = FastAPI()
 
-# This is your first endpoint! 
-# It tells the server: "When someone knocks on the root door (/), run this function."
+# Your Stage 0 endpoint
 @app.get("/")
 def read_root():
-    return {"message": "Hello, server!"}
+    return {
+        "name": "Task API", 
+        "version": "1.0", 
+        "endpoints": ["/tasks"]
+    }
+
+# Your new Stage 1 Health Check endpoint
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
