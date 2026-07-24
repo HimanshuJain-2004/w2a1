@@ -32,8 +32,8 @@ def health_check():
 
 @app.get("/tasks")
 def get_tasks():
+    """Returns the full list of tasks."""
     return tasks
-
 @app.get("/tasks/{id}")
 def get_task(id: int):
     for task in tasks:
