@@ -74,10 +74,10 @@ def health_check():
 
 
 @app.get("/tasks")
-def get_tasks():
+def get_tasks(limit: int = 100, offset: int = 0):
     conn = get_db()
     cursor = conn.cursor()
-    cursor.execute("SELECT * FROM tasks")
+    cursor.execute("SELECT * FROM tasks LIMIT ? OFFSET ?", (limit, offset))
     rows = cursor.fetchall()
     conn.close()
 

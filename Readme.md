@@ -18,10 +18,17 @@ The app stores data in a local `tasks.db` file generated in the project root dir
 | CRUD Operation | HTTP Method | Endpoint | Meaning |
 | :--- | :--- | :--- | :--- |
 | Create | POST | `/tasks` | Add a new task |
-| Read | GET | `/tasks` | List all tasks |
+| Read | GET | `/tasks` | List tasks with optional pagination |
 | Read | GET | `/tasks/{id}` | Get a specific task by ID |
 | Update | PUT | `/tasks/{id}` | Update an existing task |
 | Delete | DELETE | `/tasks/{id}` | Remove a task |
+
+## Optional Extras
+
+### Pagination
+I added pagination to the `GET /tasks` endpoint. Real APIs never return "everything" because doing so with a massive database would consume too much memory and slow down the response time, potentially crashing the server or the client. By accepting `limit` and `offset` query parameters, the client can request smaller, manageable chunks of data.
+
+Example: `GET /tasks?limit=2&offset=2`
 
 ## Example SQL Query
 Open `tasks.db` in DB Browser for SQLite and run queries such as:
