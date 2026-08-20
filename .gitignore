@@ -1,0 +1,23 @@
+# Environment variables (SECURITY REQUIREMENT: Must not be committed)
+.env
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Database files
+*.db
+*.sqlite3
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Task logs & temporary files
+*.log
